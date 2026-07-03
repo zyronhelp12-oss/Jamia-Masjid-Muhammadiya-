@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamia Masjid Muhammadiya Ghousia Colony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald-deep:#0B3D2E;
+    --emerald:#145C43;
+    --emerald-soft:#1F7256;
+    --gold:#C9A227;
+    --gold-light:#E9D18B;
+    --cream:#FAF6EC;
+    --ink:#1B2420;
+    --ink-soft:#4A554E;
+    --white:#FFFFFF;
+    --shadow:0 10px 30px rgba(11,61,46,0.15);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{font-family:'Amiri',serif;}
+  a{text-decoration:none;color:inherit;}
+  img,svg{display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* pattern backdrop */
+  .arabesque{
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(201,162,39,0.08) 0, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(201,162,39,0.08) 0, transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(255,255,255,0.05) 0, transparent 40%);
+  }
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--emerald-deep);
+    color:var(--cream);
+    border-bottom:3px solid var(--gold);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1100px;margin:0 auto;
+    gap:16px;flex-wrap:wrap;
+  }
+  .brand{display:flex;flex-direction:column;}
+  .brand h1{font-size:1.35rem;color:var(--gold-light);letter-spacing:.3px;}
+  .brand span{font-size:.78rem;color:rgba(250,246,236,0.75);}
+  nav{display:flex;gap:22px;font-size:.9rem;flex-wrap:wrap;}
+  nav a{color:rgba(250,246,236,0.9);transition:color .2s;padding:4px 0;border-bottom:2px solid transparent;}
+  nav a:hover{color:var(--gold);border-bottom-color:var(--gold);}
+  nav a.admin-link{color:var(--gold-light);font-weight:600;}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(180deg,var(--emerald-deep) 0%, var(--emerald) 100%);
+    color:var(--cream);
+    padding:56px 24px 80px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .container{position:relative;z-index:2;}
+  .hero-eyebrow{
+    color:var(--gold-light);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;
+  }
+  .hero h2{font-size:2rem;color:var(--white);margin-bottom:6px;}
+  .hero .location{color:rgba(250,246,236,0.8);font-size:.95rem;margin-bottom:8px;}
+  .dates{
+    display:flex;gap:18px;justify-content:center;flex-wrap:wrap;
+    font-size:.85rem;color:rgba(250,246,236,0.85);margin-bottom:34px;
+  }
+  .dates span b{color:var(--gold-light);font-weight:600;}
+
+  /* mihrab arch card */
+  .arch-card{
+    max-width:420px;margin:0 auto;
+    background:var(--white);
+    color:var(--ink);
+    border:2px solid var(--gold);
+    border-radius:200px 200px 16px 16px;
+    padding:48px 32px 32px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  .arch-card::before{
+    content:"";
+    position:absolute;top:14px;left:14px;right:14px;bottom:14px;
+    border:1px solid var(--gold-light);
+    border-radius:180px 180px 8px 8px;
+    pointer-events:none;
+  }
+  .arch-label{font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+  .arch-prayer{font-family:'Amiri',serif;font-size:1.8rem;color:var(--emerald-deep);margin-bottom:10px;}
+  .arch-countdown{
+    font-family:'Poppins',sans-serif;font-weight:600;font-size:2.3rem;
+    color:var(--gold);letter-spacing:1px;margin-bottom:14px;
+  }
+  .arch-times{display:flex;gap:18px;justify-content:center;font-size:.85rem;}
+  .arch-times div{display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .arch-times b{font-size:1rem;color:var(--emerald-deep);}
+  .arch-times span{color:var(--ink-soft);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;}
+
+  /* section headings */
+  .section{padding:64px 24px;}
+  .section-head{text-align:center;margin-bottom:36px;}
+  .section-eyebrow{color:var(--gold);font-size:.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+  .section-head h2{font-size:1.9rem;color:var(--emerald-deep);}
+  .section-head p{color:var(--ink-soft);max-width:560px;margin:10px auto 0;font-size:.95rem;}
+
+  /* prayer grid */
+  .prayer-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:16px;
+  }
+  .prayer-card{
+    background:var(--white);border:1px solid rgba(11,61,46,0.1);
+    border-top:4px solid var(--emerald);
+    border-radius:10px;padding:22px 16px;text-align:center;
+    box-shadow:0 4px 14px rgba(11,61,46,0.06);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .prayer-card.active{
+    border-top-color:var(--gold);
+    background:linear-gradient(180deg,#fff, #FBF6E7);
+    transform:translateY(-4px);
+    box-shadow:0 10px 24px rgba(201,162,39,0.25);
+  }
+  .prayer-card h3{font-size:1.2rem;color:var(--emerald-deep);margin-bottom:14px;}
+  .time-row{display:flex;justify-content:space-between;font-size:.78rem;color:var(--ink-soft);border-top:1px dashed rgba(11,61,46,0.15);padding-top:10px;margin-top:10px;}
+  .time-row:first-of-type{border-top:none;padding-top:0;margin-top:0;}
+  .time-row b{font-size:1rem;color:var(--ink);font-weight:600;}
+
+  @media(max-width:900px){
+    .prayer-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:520px){
+    .prayer-grid{grid-template-columns:1fr;}
+  }
+
+  /* two column */
+  .two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start;}
+  @media(max-width:800px){.two-col{grid-template-columns:1fr;}}
+  .card-box{
+    background:var(--white);border-radius:12px;padding:26px;
+    border:1px solid rgba(11,61,46,0.1);box-shadow:0 4px 14px rgba(11,61,46,0.06);
+  }
+  .card-box h3{color:var(--emerald-deep);margin-bottom:12px;font-size:1.2rem;}
+  .card-box p{color:var(--ink-soft);font-size:.95rem;}
+
+  .announce-list{list-style:none;margin-top:12px;}
+  .announce-list li{
+    padding:12px 0;border-bottom:1px dashed rgba(11,61,46,0.15);
+    font-size:.9rem;color:var(--ink);
+  }
+  .announce-list li .a-date{display:block;font-size:.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+  .announce-list li:last-child{border-bottom:none;}
+
+  /* qibla */
+  .qibla-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .compass{
+    width:140px;height:140px;border-radius:50%;
+    border:3px solid var(--emerald-deep);
+    position:relative;background:radial-gradient(circle,#fff,#F3EFE2);
+  }
+  .compass .n-label{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:.7rem;color:var(--ink-soft);font-weight:600;}
+  .needle{
+    position:absolute;top:50%;left:50%;width:4px;height:56px;
+    background:linear-gradient(var(--gold),var(--emerald-deep));
+    transform-origin:bottom center;
+    transform:translate(-50%,-100%) rotate(0deg);
+    border-radius:3px;
+  }
+  .qibla-deg{font-size:1.1rem;color:var(--emerald-deep);font-weight:600;}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:800px){.contact-grid{grid-template-columns:1fr;}}
+  .info-line{display:flex;gap:10px;margin-bottom:14px;font-size:.92rem;}
+  .info-line b{color:var(--emerald-deep);min-width:70px;}
+  iframe.map-frame{width:100%;height:260px;border:0;border-radius:10px;}
+
+  footer{
+    background:var(--emerald-deep);color:rgba(250,246,236,0.8);
+    text-align:center;padding:28px 24px;font-size:.85rem;
+  }
+  footer a{color:var(--gold-light);}
+  footer .admin-btn{
+    background:none;color:var(--gold-light);font-size:.8rem;
+    border:1px solid rgba(201,162,39,0.4);padding:6px 14px;border-radius:20px;margin-top:14px;
+    display:inline-block;
+  }
+
+  /* modal */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(11,20,16,0.6);
+    display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--white);border-radius:14px;max-width:460px;width:100%;
+    padding:30px;box-shadow:0 20px 50px rgba(0,0,0,0.3);max-height:88vh;overflow-y:auto;
+  }
+  .modal h3{color:var(--emerald-deep);margin-bottom:16px;font-size:1.3rem;}
+  .modal label{display:block;font-size:.82rem;color:var(--ink-soft);margin:12px 0 6px;font-weight:500;}
+  .modal input[type=password],.modal input[type=time],.modal textarea{
+    width:100%;padding:10px 12px;border:1px solid rgba(11,61,46,0.25);border-radius:8px;font-family:inherit;font-size:.95rem;
+  }
+  .modal-actions{display:flex;gap:10px;margin-top:22px;}
+  .btn{
+    flex:1;padding:11px;border-radius:8px;font-weight:600;font-size:.9rem;transition:opacity .2s;
+  }
+  .btn:hover{opacity:.88;}
+  .btn-primary{background:var(--emerald-deep);color:var(--white);}
+  .btn-gold{background:var(--gold);color:var(--emerald-deep);}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1px solid rgba(11,61,46,0.2);}
+  .error-msg{color:#B3261E;font-size:.82rem;margin-top:8px;display:none;}
+  .success-msg{color:var(--emerald);font-size:.82rem;margin-top:8px;display:none;}
+  .iqama-edit-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .iqama-edit-row span{font-size:.9rem;font-weight:500;min-width:70px;}
+  .close-x{position:absolute;top:16px;right:20px;font-size:1.3rem;color:var(--ink-soft);background:none;}
+  .modal{position:relative;}
+  .note{font-size:.75rem;color:var(--ink-soft);margin-top:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>Jamia Masjid Muhammadiya</h1>
+      <span>Ghousia Colony &middot; Lahore, Pakistan</span>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#prayer-times">Prayer Times</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#" class="admin-link" id="openAdminNav">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero arabesque" id="home">
+  <div class="container">
+    <div class="hero-eyebrow">Ghousia Colony, Lahore</div>
+    <h2>Jamia Masjid Muhammadiya</h2>
+    <div class="location">Serving the community with the five daily prayers</div>
+    <div class="dates">
+      <span>Today: <b id="gregDate">—</b></span>
+      <span>Hijri: <b id="hijriDate">—</b></span>
+    </div>
+
+    <div class="arch-card">
+      <div class="arch-label">Next Prayer</div>
+      <div class="arch-prayer" id="nextPrayerName">—</div>
+      <div class="arch-countdown" id="countdown">--:--:--</div>
+      <div class="arch-times">
+        <div><b id="nextAdhan">--:--</b><span>Adhan</span></div>
+        <div><b id="nextIqama">--:--</b><span>Iqama</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="prayer-times">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Salah &amp; Iqama</div>
+      <h2>Today's Prayer Times</h2>
+      <p>Adhan (call to prayer) and Iqama (start of congregation) times for Lahore, shown in 12‑hour format.</p>
+    </div>
+    <div class="prayer-grid" id="prayerGrid"></div>
+    <p class="note" style="text-align:center;margin-top:18px;" id="apiNote"></p>
+  </div>
+</section>
+
+<section class="section" style="background:var(--white);">
+  <div class="container two-col">
+    <div class="card-box">
+      <h3 id="about">About the Masjid</h3>
+      <p>Jamia Masjid Muhammadiya has served the Muslim community of Ghousia Colony, Lahore for generations. The
+      masjid hosts the five daily congregational prayers, the Friday Jumu'ah khutbah, and religious education for
+      worshippers of all ages. All are welcome to join us in prayer and community life.</p>
+      <h3 style="margin-top:24px;">Announcements</h3>
+      <ul class="announce-list" id="announceList"></ul>
+    </div>
+
+    <div class="card-box">
+      <h3>Qibla Direction</h3>
+      <p style="margin-bottom:14px;">Approximate direction to the Kaaba, Makkah, calculated from Ghousia Colony,
+      Lahore.</p>
+      <div class="qibla-wrap">
+        <div class="compass">
+          <div class="n-label">N</div>
+          <div class="needle" id="qiblaNeedle"></div>
+        </div>
+        <div class="qibla-deg" id="qiblaDeg">— &deg; from North</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="background:var(--cream);">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Visit Us</div>
+      <h2>Contact &amp; Location</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="card-box">
+        <div class="info-line"><b>Masjid</b><span>Jamia Masjid Muhammadiya</span></div>
+        <div class="info-line"><b>Address</b><span>Ghousia Colony, Lahore, Punjab, Pakistan</span></div>
+        <div class="info-line"><b>Phone</b><span id="phoneField">Contact number to be added by masjid administration</span></div>
+        <div class="info-line"><b>Email</b><span id="emailField">Email to be added by masjid administration</span></div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Jamia+Masjid+Muhammadiya+Ghousia+Colony+Lahore" target="_blank" rel="noopener" class="btn btn-gold" style="display:inline-block;margin-top:10px;text-align:center;">Open in Google Maps</a>
+      </div>
+      <div class="card-box">
+        <iframe class="map-frame" loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=74.3387%2C31.5054%2C74.3787%2C31.5354&layer=mapnik&marker=31.5204%2C74.3587">
+        </iframe>
+        <p class="note">Map centered on Lahore. Pin location is approximate — please update to the exact masjid coordinates for precision.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Jamia Masjid Muhammadiya &middot; Ghousia Colony, Lahore, Pakistan</div>
+  <div style="margin-top:6px;">Prayer times calculated for Lahore &middot; Iqama times set by masjid administration</div>
+  <button class="admin-btn" id="openAdminFooter">Admin Login</button>
+</footer>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="loginOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="loginOverlay">&times;</button>
+    <h3>Admin Login</h3>
+    <label for="pwInput">Password</label>
+    <input type="password" id="pwInput" placeholder="Enter admin password">
+    <div class="error-msg" id="loginError">Incorrect password. Please try again.</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="loginOverlay">Cancel</button>
+      <button class="btn btn-primary" id="loginSubmit">Log In</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN EDIT MODAL -->
+<div class="modal-overlay" id="editOverlay">
+  <div class="modal">
+    <button class="close-x" data-close="editOverlay">&times;</button>
+    <h3>Manage Iqama Times</h3>
+    <div id="iqamaEditFields"></div>
+
+    <label for="announceInput">Add Announcement (optional)</label>
+    <textarea id="announceInput" rows="2" placeholder="e.g. Friday Jumu'ah khutbah begins at 1:15 PM"></textarea>
+
+    <div class="success-msg" id="saveSuccess">Changes saved successfully.</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close="editOverlay">Close</button>
+      <button class="btn btn-gold" id="saveIqama">Save Changes</button>
+    </div>
+    <p class="note">Changes are saved for all visitors to this website.</p>
+  </div>
+</div>
+
+<script>
+const PRAYERS = ["Fajr","Zuhr","Asr","Maghrib","Isha"];
+const ALADHAN_KEY_MAP = {Fajr:"Fajr", Zuhr:"Dhuhr", Asr:"Asr", Maghrib:"Maghrib", Isha:"Isha"};
+const DEFAULT_ADHAN = {Fajr:"04:45", Zuhr:"12:30", Asr:"15:45", Maghrib:"18:15", Isha:"19:45"};
+const DEFAULT_IQAMA = {Fajr:"05:00", Zuhr:"12:45", Asr:"16:00", Maghrib:"18:25", Isha:"20:00"};
+const ADMIN_PASSWORD = "JamiaMasjidMuhammadiyaGhousiaColony1233";
+const LAHORE_LAT = 31.5204, LAHORE_LNG = 74.3587;
+
+let adhanTimes = {...DEFAULT_ADHAN};
+let iqamaTimes = {...DEFAULT_IQAMA};
+let isAdmin = false;
+
+function toMinutes(hhmm){
+  const [h,m] = hhmm.split(":").map(Number);
+  return h*60+m;
+}
+
+function to12h(hhmm){
+  let [h,m] = hhmm.split(":").map(Number);
+  const period = h >= 12 ? "PM" : "AM";
+  h = h % 12;
+  if(h === 0) h = 12;
+  return `${h}:${String(m).padStart(2,"0")} ${period}`;
+}
+
+function renderPrayerGrid(){
+  const grid = document.getElementById("prayerGrid");
+  const nowMin = new Date().getHours()*60 + new Date().getMinutes();
+  let nextIdx = PRAYERS.findIndex(p => toMinutes(adhanTimes[p]) > nowMin);
+  if(nextIdx === -1) nextIdx = 0;
+
+  grid.innerHTML = PRAYERS.map((p,i)=>`
+    <div class="prayer-card ${i===nextIdx?'active':''}">
+      <h3>${p}</h3>
+      <div class="time-row"><span>Adhan</span><b>${to12h(adhanTimes[p])}</b></div>
+      <div class="time-row"><span>Iqama</span><b>${to12h(iqamaTimes[p])}</b></div>
+    </div>
+  `).join("");
+
+  document.getElementById("nextPrayerName").textContent = PRAYERS[nextIdx];
+  document.getElementById("nextAdhan").textContent = to12h(adhanTimes[PRAYERS[nextIdx]]);
+  document.getElementById("nextIqama").textContent = to12h(iqamaTimes[PRAYERS[nextIdx]]);
+  window._nextPrayerMinutes = toMinutes(adhanTimes[PRAYERS[nextIdx]]);
+  window._nextIsTomorrow = nextIdx === 0 && toMinutes(adhanTimes[PRAYERS[0]]) <= nowMin;
+}
+
+function updateCountdown(){
+  const now = new Date();
+  const nowSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+  let targetSec = window._nextPrayerMinutes*60;
+  let diff = targetSec - nowSec;
+  if(window._nextIsTomorrow || diff < 0) diff += 24*3600;
+  const h = String(Math.floor(diff/3600)).padStart(2,"0");
+  const m = String(Math.floor((diff%3600)/60)).padStart(2,"0");
+  const s = String(diff%60).padStart(2,"0");
+  document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
+}
+
+function renderDates(gregorian, hijri){
+  document.getElementById("gregDate").textContent = gregorian;
+  document.getElementById("hijriDate").textContent = hijri;
+}
+
+async function fetchPrayerTimes(){
+  const apiNote = document.getElementById("apiNote");
+  try{
+    const res = await fetch(`https://api.aladhan.com/v1/timings?latitude=${LAHORE_LAT}&longitude=${LAHORE_LNG}&method=99&methodSettings=18,null,18&school=1&timezonestring=Asia/Karachi`);
+    const data = await res.json();
+    const t = data.data.timings;
+    PRAYERS.forEach(p=>{
+      const key = ALADHAN_KEY_MAP[p];
+      if(t[key]) adhanTimes[p] = t[key].substring(0,5);
+    });
+    const hj = data.data.date.hijri;
+    renderDates(data.data.date.readable, `${hj.day} ${hj.month.en} ${hj.year} AH`);
+    apiNote.textContent = "Adhan times calculated for Lahore using the Hanafi method with an 18° angle for Fajr and Isha.";
+  }catch(e){
+    const today = new Date();
+    renderDates(today.toDateString(), "Hijri date unavailable offline");
+    apiNote.textContent = "Live prayer time service unavailable — showing default reference times. Please verify locally.";
+  }
+}
+
+function computeQibla(){
+  const toRad = d=>d*Math.PI/180;
+  const lat1=toRad(LAHORE_LAT), lon1=toRad(LAHORE_LNG);
+  const lat2=toRad(21.4225), lon2=toRad(39.8262); // Kaaba
+  const dLon = lon2-lon1;
+  const y = Math.sin(dLon)*Math.cos(lat2);
+  const x = Math.cos(lat1)*Math.sin(lat2) - Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon);
+  let brng = Math.atan2(y,x)*180/Math.PI;
+  brng = (brng+360)%360;
+  document.getElementById("qiblaDeg").innerHTML = `${brng.toFixed(1)}&deg; from North`;
+  document.getElementById("qiblaNeedle").style.transform = `translate(-50%,-100%) rotate(${brng}deg)`;
+}
+
+async function loadIqamaFromStorage(){
+  try{
+    const result = await window.storage.get("iqama-times", true);
+    if(result && result.value){
+      iqamaTimes = {...DEFAULT_IQAMA, ...JSON.parse(result.value)};
+    }
+  }catch(e){ /* no saved data yet, keep defaults */ }
+}
+
+async function saveIqamaToStorage(){
+  await window.storage.set("iqama-times", JSON.stringify(iqamaTimes), true);
+}
+
+async function loadAnnouncements(){
+  const list = document.getElementById("announceList");
+  try{
+    const result = await window.storage.get("announcements", true);
+    const arr = result && result.value ? JSON.parse(result.value) : [];
+    if(arr.length===0){
+      list.innerHTML = `<li>No announcements at this time.</li>`;
+    } else {
+      list.innerHTML = arr.slice().reverse().map(a=>`
+        <li><span class="a-date">${a.date}</span>${a.text}</li>
+      `).join("");
+    }
+  }catch(e){
+    list.innerHTML = `<li>No announcements at this time.</li>`;
+  }
+}
+
+async function addAnnouncement(text){
+  if(!text.trim()) return;
+  let arr = [];
+  try{
+    const result = await window.storage.get("announcements", true);
+    arr = result && result.value ? JSON.parse(result.value) : [];
+  }catch(e){ arr = []; }
+  arr.push({text: text.trim(), date: new Date().toLocaleDateString()});
+  await window.storage.set("announcements", JSON.stringify(arr), true);
+}
+
+/* ---- Modal handling ---- */
+function openModal(id){ document.getElementById(id).classList.add("open"); }
+function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+
+document.querySelectorAll("[data-close]").forEach(btn=>{
+  btn.addEventListener("click", ()=>closeModal(btn.dataset.close));
+});
+document.querySelectorAll(".modal-overlay").forEach(ov=>{
+  ov.addEventListener("click", e=>{ if(e.target===ov) closeModal(ov.id); });
+});
+
+document.getElementById("openAdminNav").addEventListener("click", e=>{
+  e.preventDefault();
+  openModal("loginOverlay");
+});
+document.getElementById("openAdminFooter").addEventListener("click", ()=>openModal("loginOverlay"));
+
+document.getElementById("loginSubmit").addEventListener("click", ()=>{
+  const pw = document.getElementById("pwInput").value;
+  const err = document.getElementById("loginError");
+  if(pw === ADMIN_PASSWORD){
+    isAdmin = true;
+    err.style.display = "none";
+    document.getElementById("pwInput").value = "";
+    closeModal("loginOverlay");
+    openEditModal();
+  } else {
+    err.style.display = "block";
+  }
+});
+document.getElementById("pwInput").addEventListener("keydown", e=>{
+  if(e.key==="Enter") document.getElementById("loginSubmit").click();
+});
+
+function openEditModal(){
+  const fields = document.getElementById("iqamaEditFields");
+  fields.innerHTML = PRAYERS.map(p=>`
+    <div class="iqama-edit-row">
+      <span>${p}</span>
+      <input type="time" id="edit-${p}" value="${iqamaTimes[p]}">
+    </div>
+  `).join("");
+  document.getElementById("saveSuccess").style.display = "none";
+  document.getElementById("announceInput").value = "";
+  openModal("editOverlay");
+}
+
+document.getElementById("saveIqama").addEventListener("click", async ()=>{
+  PRAYERS.forEach(p=>{
+    const val = document.getElementById(`edit-${p}`).value;
+    if(val) iqamaTimes[p] = val;
+  });
+  await saveIqamaToStorage();
+  const announceText = document.getElementById("announceInput").value;
+  if(announceText.trim()){
+    await addAnnouncement(announceText);
+    await loadAnnouncements();
+  }
+  renderPrayerGrid();
+  document.getElementById("saveSuccess").style.display = "block";
+});
+
+/* ---- Init ---- */
+(async function init(){
+  await loadIqamaFromStorage();
+  await fetchPrayerTimes();
+  await loadAnnouncements();
+  renderPrayerGrid();
+  computeQibla();
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+})();
+</script>
+</body>
+</html>
